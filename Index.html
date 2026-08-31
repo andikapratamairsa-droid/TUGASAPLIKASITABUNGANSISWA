@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Tabungan Siswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💰 APLIKASI TABUNGAN SISWA</h1>
+      <p>Bantu Siswa Memantau Tabungannya</p>
+    </header>
+
+    <!-- Form Data Siswa -->
+    <section class="card">
+      <h2>👤 Data Siswa</h2>
+      <form id="formSiswa">
+        <div class="form-group">
+          <label for="nama">Nama Siswa</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap..." required>
+        </div>
+        <div class="form-group">
+          <label for="saldoAwal">Saldo Awal (Rp)</label>
+          <input type="number" id="saldoAwal" min="0" value="0" required>
+        </div>
+        <button type="submit" class="btn primary">✅ Simpan Data</button>
+      </form>
+    </section>
+
+    <!-- Tampilan Saldo -->
+    <section class="card saldo-card">
+      <h2>💵 Saldo Saat Ini</h2>
+      <div class="saldo-display">
+        <p id="namaSiswa">— Belum ada nama —</p>
+        <div class="saldo">Rp <span id="saldo">0</span></div>
+      </div>
+    </section>
+
+    <!-- Form Transaksi -->
+    <section class="card">
+      <h2>🔄 Transaksi</h2>
+      <div class="btn-tab">
+        <button class="tab-btn active" data-tab="tambah">➕ Tambah Uang</button>
+        <button class="tab-btn" data-tab="tarik">➖ Tarik Uang</button>
+      </div>
+
+      <form id="formTransaksi" class="tab-content" style="display:block;">
+        <div class="form-group">
+          <label id="labelJumlah">Jumlah Uang (Rp)</label>
+          <input type="number" id="jumlah" min="1" placeholder="Masukkan jumlah uang..." required>
+        </div>
+        <button type="submit" id="btnTransaksi" class="btn primary">✅ Simpan Transaksi</button>
+      </form>
+    </section>
+
+    <!-- Riwayat Transaksi -->
+    <section class="card">
+      <h2>📋 Riwayat Transaksi</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jenis</th>
+              <th>Jumlah (Rp)</th>
+              <th>Saldo Akhir (Rp)</th>
+            </tr>
+          </thead>
+          <tbody id="riwayat">
+            <tr><td colspan="4" class="empty">Belum ada riwayat transaksi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button id="resetBtn" class="btn danger">🗑️ Reset Semua Data</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
